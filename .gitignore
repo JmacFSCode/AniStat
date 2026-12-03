@@ -1,4 +1,7 @@
 *.class
 bin/
-.vscode/
 .txt/
+.vscode/*
+!.vscode/settings.json
+lib/*
+!lib/junit-platform-console-standalone-*.jar
