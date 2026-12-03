@@ -1,80 +1,27 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Scanner;
-import java.io.PrintWriter;
+
 
 public class WatchList{
 
     // Instance Variables
-    private File data;
-    private ArrayList<Anime> wL = new ArrayList<>();
-    
+    private DataManager manager;
+    private ArrayList<Anime> wL;  
 
-    // Defaults to MyData.txt
-    public WatchList() throws FileNotFoundException{
-        data = new File(".txt/MyData.txt");
-        loadWatchlist();
-    }
-    // User can set the file name
-    public WatchList(File data_) throws FileNotFoundException{
-        data = data_;
-        loadWatchlist();
+    // Loads data into wL
+    public WatchList() throws IOException{
+        manager = new DataManager();
+        wL = manager.loadData();
     }
 
-
-
-    // Loads data into the <Anime> ArrayList
-    public void loadWatchlist() throws FileNotFoundException{
-
-        wL.clear();
-
-        Scanner read = new Scanner(data);
-
-        while(read.hasNextLine()){
-            String line = read.nextLine();
-            String[] parts = line.split(" \\| ", 4);
-
-            if (parts.length != 2 && parts.length != 4) {
-                System.out.println("Invalid entry: " + line);
-                continue;
-            }
-
-            String title = parts[0].trim();
-            String status = parts[1].trim();
-
-            if (parts.length == 2) {
-                wL.add(new Anime(title, status));
-            }
-            else {
-                try {
-                    double rating = Double.parseDouble(parts[2].trim());
-                    String description = parts[3].trim();
-
-                    wL.add(new Anime(title, status, rating, description));
-
-                } catch (NumberFormatException e) {
-                    System.out.println("Invalid rating: " + line);
-                }
-            }
-        }
-        read.close();
+    // Secondary wL for testing purposes
+    public WatchList(File data) throws IOException{
+        manager = new DataManager(data);
+        wL = manager.loadData();
     }
-
-    // Updates the watchlist data file
-    public void updateWatchlist() throws FileNotFoundException{
-        PrintWriter update = new PrintWriter(data);
-
-
-        for(Anime anime : wL){
-            update.println(anime.getTitle() + " | " + anime.getWatchStatus() + " | " + anime.getRating() + " | " + anime.getDescription());
-        }
-
-        update.close();
-    }
-
-    
 
     // Adds Anime to watchlist
     public void addAnime(String name, String status) throws FileNotFoundException{
@@ -83,8 +30,8 @@ public class WatchList{
         if(anime == null){
             anime = new Anime(name, status);
             wL.add(anime);
+            manager.saveData(wL);
             System.out.println("Anime Added Successfully!\n");
-            updateWatchlist();
         }
         else{
             System.out.println("Anime Already In WatchList.");
@@ -99,7 +46,7 @@ public class WatchList{
 
         if(remove){
             System.out.println("Anime Removed Successfully!\n");
-            updateWatchlist();
+            manager.saveData(wL);
         }
         else{
             System.out.println("Removal Unsuccessful.\n");
@@ -114,7 +61,7 @@ public class WatchList{
 
         if (anime != null) {
             anime.setWatchStatus(newStatus);
-            updateWatchlist();
+            manager.saveData(wL);
             System.out.println("Status Updated Successfully!\n");
         }
         else {
@@ -130,7 +77,7 @@ public class WatchList{
 
         if (anime != null) {
             anime.setRating(newRating);
-            updateWatchlist();
+            manager.saveData(wL);
             System.out.println("Rating Updated Successfully!\n");
         }
         else {
@@ -147,7 +94,7 @@ public class WatchList{
 
         if (anime != null) {
             anime.setDescription(newDesc);
-            updateWatchlist();
+            manager.saveData(wL);
             System.out.println("Description Updated Successfully!\n");
         }
         else {
