@@ -23,6 +23,21 @@ public class WatchList{
         wL = manager.loadData();
     }
 
+    
+    // Basic Accessors
+    public int size(){
+        return wL.size();
+    }
+
+    public boolean isEmpty(){
+        return wL.isEmpty();
+    }
+
+    public boolean containsAnime(String title){
+        return findAnime(title) != null;
+    }
+
+
     // Adds Anime to watchlist
     public void addAnime(String name, String status) throws FileNotFoundException{
         
