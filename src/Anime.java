@@ -4,13 +4,6 @@ public class Anime {
     private double rating;
     private String desc;
 
-    public Anime(){
-        title = "N/A";
-        status = "N/A";
-        rating = -1;
-        desc = "N/A";
-    }
-
     public Anime(String _title, String _status){
         title = _title;
         status = _status;
