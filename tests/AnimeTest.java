@@ -80,7 +80,7 @@ public class AnimeTest{
     }
 
     @Test
-    void testSeperateAnimeIndependence(){
+    void testSeparateAnimeIndependence(){
         
         Anime anime1 = new Anime("Naruto", "COMPLETED", 7.5, "Classic Shonen");
         Anime anime2 = new Anime("Bleach", "PLAN TO WATCH", 0, "N/A");
