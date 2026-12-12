@@ -1,0 +1,33 @@
+name: Java CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "26"
+
+      - name: Compile application and tests
+        run: |
+          mkdir -p bin
+          javac -cp "lib/junit-platform-console-standalone-6.1.3.jar" \
+            -d bin src/*.java tests/*.java
+
+      - name: Run tests
+        run: |
+          java -jar lib/junit-platform-console-standalone-6.1.3.jar \
+            execute --class-path bin --scan-class-path --fail-if-no-tests
