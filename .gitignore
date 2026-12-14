@@ -3,5 +3,4 @@ bin/
 .txt/
 .vscode/*
 !.vscode/settings.json
-lib/*
-!lib/junit-platform-console-standalone-*.jar
+target/
