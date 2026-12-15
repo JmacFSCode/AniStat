@@ -39,6 +39,7 @@
 |------------|---------|
 | Java | Application development |
 | JUnit Jupiter | Automated unit and integration testing |
+| Apache Maven | Build automation & dependency management |
 | GitHub Actions | Continuous integration |
 | Git & GitHub | Version control |
 | Local text files | Persistent data storage |
@@ -59,6 +60,7 @@
 
 **Requirements**
 - Java Development Kit (JDK 26 recommended)
+- Apache Maven
 - Git
 - A desktop environment capable of opening local text files
 
@@ -66,18 +68,33 @@
 
 Clone the repo and open project directory.
 
->git clone https://github.com/JmacFSCode/AniStat.git  
+```bash
+git clone https://github.com/JmacFSCode/AniStat.git  
 cd AniStat
+```
 
-Compile and Run.
->javac -d bin src/*.java  
-java -cp bin AniStat
+From the root directory of the project, build the
+application using Maven:
 
-Required local data files are automatically created when the application is initialized.
+```bash
+mvn clean package
+```
+
+Run the application:
+
+```bash
+java -cp target/anistat-1.0-SNAPSHOT.jar AniStat
+```
+
+Maven automatically downloads the required dependencies,
+compiles the source code, executes the automated tests,
+and packages the application into a JAR file.
+
+Required local data files are automatically created within the '.txt/' directory when the application is initialized.
 
 **Testing**  
 
-Anistat currently includes 55 automated tests covering core application logic and data persistence.
+Anistat currently includes 55 automated tests covering core application logic and data persistence using JUnit Jupiter and executed through Maven Surefire.
 
 | Test Class | Coverage |
 |----------- | ---------|
@@ -85,17 +102,39 @@ Anistat currently includes 55 automated tests covering core application logic an
 |DataManagerTest.java | File creation, data loading, data saving, and malformed entries |
 |WatchListTest.java | CRUD operations, searching, sorting, filtering, rankings, and persistence |
 
+To execute the entire test suite:
+
+```bash
+mvn clean test
+```
+
+Test reports are automatically generated in
+`target/surefire-reports/`.
+
 Latest Local Test Results: 55/55 Passing
 
 GitHub Actions automatically compiles the application and executes the test suite on pushes and pull requests.
 
+## Troubleshooting
+
+### Maven Clean Failures on Windows
+
+Cloud-synchronized directories, such as OneDrive,
+may interfere with Maven's ability to delete
+generated build files.
+
+If Maven encounters an AccessDeniedException during
+the clean phase, consider closing applications
+accessing the project or relocating the repository
+to a non-synchronized local directory.
+
 ## Roadmap
 
-### Phase 1 - Core Application Development
+### ~~Phase 1 - Core Application Development~~
 
-### Phase 2 - Backend Refactoring and Testing
+### ~~Phase 2 - Backend Refactoring and Testing~~
 
-### Phase 3 - Maven Integration
+### ~~Phase 3 - Maven Integration~~
 
 ### Phase 4 - Backend & REST API Development
 
